@@ -1,0 +1,12 @@
+[
+  {"id":"maroc","type":"tab","label":"Maroc Connect","disabled":false,"info":"Surveillance du service et déclenchement explicite Prefect. Les clés sont lues depuis l'environnement."},
+  {"id":"tick","type":"inject","z":"maroc","name":"Santé API toutes les 60 s","props":[{"p":"payload"}],"repeat":"60","once":false,"x":180,"y":90,"wires":[["health-url"]]},
+  {"id":"health-url","type":"function","z":"maroc","name":"URL interne","func":"msg.url = env.get('API_URL') + '/ready'; return msg;","outputs":1,"x":420,"y":90,"wires":[["http-health"]]},
+  {"id":"http-health","type":"http request","z":"maroc","name":"GET /ready","method":"GET","ret":"obj","paytoqs":"ignore","url":"","persist":false,"x":620,"y":90,"wires":[["health-switch"]]},
+  {"id":"health-switch","type":"switch","z":"maroc","name":"Disponible ?","property":"statusCode","propertyType":"msg","rules":[{"t":"eq","v":"200","vt":"num"},{"t":"else"}],"checkall":"true","repair":false,"outputs":2,"x":810,"y":90,"wires":[[],["alert"]]},
+  {"id":"alert","type":"debug","z":"maroc","name":"ALERTE locale","active":true,"tosidebar":true,"console":false,"complete":"payload","targetType":"msg","x":1050,"y":110,"wires":[]},
+  {"id":"manual","type":"inject","z":"maroc","name":"Demander un réentraînement","props":[{"p":"payload"}],"repeat":"","once":false,"x":200,"y":220,"wires":[["run-request"]]},
+  {"id":"run-request","type":"function","z":"maroc","name":"Déploiement Prefect configuré","func":"const id = env.get('PREFECT_DEPLOYMENT_ID'); if (!id || id === 'unset') { node.error('Configurer PREFECT_DEPLOYMENT_ID'); return null; } msg.url = env.get('PREFECT_API') + '/deployments/' + id + '/create_flow_run'; msg.headers = {'Content-Type':'application/json'}; msg.payload = {parameters:{force:true}}; return msg;","outputs":1,"x":510,"y":220,"wires":[["http-run"]]},
+  {"id":"http-run","type":"http request","z":"maroc","name":"Créer une exécution","method":"POST","ret":"obj","paytoqs":"ignore","url":"","persist":false,"x":800,"y":220,"wires":[["run-result"]]},
+  {"id":"run-result","type":"debug","z":"maroc","name":"Candidat demandé (sans promotion)","active":true,"tosidebar":true,"console":false,"complete":"payload","targetType":"msg","x":1100,"y":220,"wires":[]}
+]

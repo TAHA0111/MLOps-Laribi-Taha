@@ -1,0 +1,13 @@
+name: projet-medicaments
+description: "TP de synthese - projet medicaments (CNOPS) : des donnees reelles au modele servi"
+
+entry_points:
+  main:
+    command: python pipeline.py
+    parameters:
+      algorithme:
+        description: "Algorithme a entrainer : hgb, arbre, svc, knn, logistic, gnb, mlp (defaut : params.yaml)"
+        default: ""
+      seuil:
+        description: "Seuil de validation du F1 (defaut : params.yaml)"
+        default: ""

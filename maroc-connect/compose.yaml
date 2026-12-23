@@ -1,0 +1,64 @@
+name: maroc-connect
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      target: api
+    image: maroc-connect-api:${IMAGE_TAG:-local}
+    environment:
+      API_KEY: ${API_KEY:?Run scripts/bootstrap.ps1 first}
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: http://127.0.0.1:8082,http://localhost:8082
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      redis:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      target: web
+    image: maroc-connect-web:${IMAGE_TAG:-local}
+    environment:
+      API_KEY: ${API_KEY}
+      API_URL: http://api:8000
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run scripts/bootstrap.ps1 first}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_DB: /state/history.sqlite3
+    command: ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn dashboard.wsgi:application --bind 0.0.0.0:8001 --workers 2 --access-logfile -"]
+    ports: ["127.0.0.1:8001:8001"]
+    volumes: ["web-state:/state"]
+    depends_on:
+      api:
+        condition: service_healthy
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  node-red:
+    profiles: ["ops"]
+    image: nodered/node-red:4.1
+    ports: ["127.0.0.1:1880:1880"]
+    volumes:
+      - node-red-state:/data
+      - ./workflows/node-red.json:/data/flows.json:ro
+    environment:
+      API_KEY: ${API_KEY}
+      API_URL: http://api:8000
+      PREFECT_API: http://host.docker.internal:4200/api
+      PREFECT_DEPLOYMENT_ID: ${PREFECT_DEPLOYMENT_ID:-unset}
+volumes:
+  web-state:
+  node-red-state:

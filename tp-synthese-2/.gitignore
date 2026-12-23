@@ -1,0 +1,16 @@
+.venv/
+mlruns/
+mlartifacts/
+mlflow.db*
+.prefect/
+.local/
+__pycache__/
+.pytest_cache/
+*.pyc
+logs/
+*.log
+models/
+data/prepare/
+data/brut/*.xlsx
+reports/pipeline/preparation.json
+reports/pipeline/entrainement.json

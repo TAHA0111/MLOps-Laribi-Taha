@@ -1,0 +1,46 @@
+stages:
+  prepare:
+    cmd: python -m maroc_connect.cli prepare
+    deps:
+      - data/raw/parc_internet.xlsx
+      - data/raw/source.json
+      - src/maroc_connect/data.py
+      - src/maroc_connect/common.py
+    outs:
+      - data/processed/series.csv
+    metrics:
+      - reports/data-audit.json:
+          cache: false
+  select:
+    cmd: python -m maroc_connect.cli select
+    deps:
+      - data/processed/series.csv
+      - src/maroc_connect/model.py
+      - src/maroc_connect/training.py
+      - src/maroc_connect/common.py
+      - uv.lock
+    params:
+      - training
+      - validation
+      - data
+    metrics:
+      - reports/selection.json:
+          cache: false
+  evaluate:
+    cmd: python -m maroc_connect.cli evaluate
+    deps:
+      - data/processed/series.csv
+      - reports/selection.json
+      - src/maroc_connect/training.py
+      - src/maroc_connect/serving.py
+      - src/maroc_connect/model.py
+      - params.yaml
+      - src/maroc_connect/common.py
+      - src/maroc_connect/data.py
+    params:
+      - validation
+    outs:
+      - models/candidates
+    metrics:
+      - reports/evaluation.json:
+          cache: false

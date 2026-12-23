@@ -1,0 +1,134 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m maroc_connect.cli prepare
+    deps:
+    - path: data/raw/parc_internet.xlsx
+      hash: md5
+      md5: 749cbcc8d966145686e95d819a91d615
+      size: 21949
+    - path: data/raw/source.json
+      hash: md5
+      md5: ce4af3a7c038e015c9243780b4971620
+      size: 646
+    - path: src/maroc_connect/common.py
+      hash: md5
+      md5: 45a9dcbed6fb72f0d6bcb4543d5d00df
+      size: 1468
+    - path: src/maroc_connect/data.py
+      hash: md5
+      md5: 16b3bebf2a6a679cc6b8fb192728aad6
+      size: 6602
+    outs:
+    - path: data/processed/series.csv
+      hash: md5
+      md5: f8cca6aa73326524d713c0fec67687cd
+      size: 1550
+    - path: reports/data-audit.json
+      hash: md5
+      md5: be68635901be707c7910e698c8e3b8d7
+      size: 1748
+  select:
+    cmd: python -m maroc_connect.cli select
+    deps:
+    - path: data/processed/series.csv
+      hash: md5
+      md5: f8cca6aa73326524d713c0fec67687cd
+      size: 1550
+    - path: src/maroc_connect/common.py
+      hash: md5
+      md5: 45a9dcbed6fb72f0d6bcb4543d5d00df
+      size: 1468
+    - path: src/maroc_connect/model.py
+      hash: md5
+      md5: 92147fd0fe04ef58cdccc6fe9566ad86
+      size: 3652
+    - path: src/maroc_connect/training.py
+      hash: md5
+      md5: 052ef18050aebbca5ad014040c16160e
+      size: 13608
+    - path: uv.lock
+      hash: md5
+      md5: 231c151ba21da4028d832e25028a7d78
+      size: 567478
+    params:
+      params.yaml:
+        data:
+          sheet: ''
+          series: total
+        training:
+          min_train: 32
+          validation_quarters: 12
+          holdout_quarters: 8
+          seed: 42
+          candidates:
+          - naive
+          - drift
+          - seasonal
+          - ridge_1
+          - ridge_100
+          - ridge_10000
+          - forest
+          - boosting
+        validation:
+          max_mase: 1.0
+          min_gain_vs_naive: 0.05
+          max_regression_vs_champion: 0.02
+          max_latency_ms: 100.0
+    outs:
+    - path: reports/selection.json
+      hash: md5
+      md5: 12e78c0c54c1581476666f3f25bf66e1
+      size: 27492
+  evaluate:
+    cmd: python -m maroc_connect.cli evaluate
+    deps:
+    - path: data/processed/series.csv
+      hash: md5
+      md5: f8cca6aa73326524d713c0fec67687cd
+      size: 1550
+    - path: params.yaml
+      hash: md5
+      md5: 25f2cffcb4d4c442029cf711876744bd
+      size: 340
+    - path: reports/selection.json
+      hash: md5
+      md5: 12e78c0c54c1581476666f3f25bf66e1
+      size: 27492
+    - path: src/maroc_connect/common.py
+      hash: md5
+      md5: 45a9dcbed6fb72f0d6bcb4543d5d00df
+      size: 1468
+    - path: src/maroc_connect/data.py
+      hash: md5
+      md5: 16b3bebf2a6a679cc6b8fb192728aad6
+      size: 6602
+    - path: src/maroc_connect/model.py
+      hash: md5
+      md5: 92147fd0fe04ef58cdccc6fe9566ad86
+      size: 3652
+    - path: src/maroc_connect/serving.py
+      hash: md5
+      md5: 28da36f2c1c4950b37cf1f2ac0cb1fdc
+      size: 1873
+    - path: src/maroc_connect/training.py
+      hash: md5
+      md5: 052ef18050aebbca5ad014040c16160e
+      size: 13608
+    params:
+      params.yaml:
+        validation:
+          max_mase: 1.0
+          min_gain_vs_naive: 0.05
+          max_regression_vs_champion: 0.02
+          max_latency_ms: 100.0
+    outs:
+    - path: models/candidates
+      hash: md5
+      md5: e0f223811d9f09ea50fbacd317290916.dir
+      size: 3159
+      nfiles: 1
+    - path: reports/evaluation.json
+      hash: md5
+      md5: dc4cdcfc66bc24af126968c15c00f9df
+      size: 32478

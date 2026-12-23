@@ -1,0 +1,5 @@
+.tools/
+*.tar
+.venv/
+__pycache__/
+/TP09-conteneurs-sur-Kubernetes-Windows.pdf

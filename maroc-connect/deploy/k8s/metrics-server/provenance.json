@@ -1,0 +1,5 @@
+{
+  "tag": "v0.9.1",
+  "source": "https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/components.yaml",
+  "scope": "Cluster kind local uniquement ; certificat kubelet non validé dans cette variante de démonstration"
+}

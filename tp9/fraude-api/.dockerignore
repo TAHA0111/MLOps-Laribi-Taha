@@ -1,0 +1,6 @@
+**
+!requirements.txt
+!api/
+!api/*.py
+!models/
+!models/model.pkl

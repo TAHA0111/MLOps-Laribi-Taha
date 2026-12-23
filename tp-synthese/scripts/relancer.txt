@@ -1,0 +1,10 @@
+﻿# 1) installer les dependances
+PS C:\...\projet-medicaments> python -m venv .venv
+PS C:\...\projet-medicaments> .venv\Scripts\Activate.ps1
+PS C:\...\projet-medicaments> pip install -r requirements.txt
+
+# 2) demarrer le serveur MLflow (terminal 1, a laisser ouvert)
+PS C:\...\projet-medicaments> mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts
+
+# 3) executer le pipeline (terminal 2)
+PS C:\...\projet-medicaments> python pipeline.py

@@ -1,0 +1,13 @@
+.git
+.env
+certs
+.venv
+.qa
+*.tmp
+**/__pycache__
+tests
+attaques
+logs
+captures
+api/brouillon.py
+api/main_lent.py

@@ -1,0 +1,353 @@
+{
+  "forecast": {
+    "quarter": "2026Q4",
+    "subscriptions": 42362000,
+    "lower": 41821000,
+    "upper": 42903000,
+    "interval_note": "Bande indicative fondée sur les erreurs de validation ; couverture future non garantie.",
+    "as_of": "2026Q3",
+    "model_version": "20261207T162112934029-196113aa",
+    "model_kind": "seasonal",
+    "unit": "abonnements",
+    "source_sha256": "196113aa5ef3add6bb428923630d2ad44b3fac21cfc300315e1c2628d9f0c8ad"
+  },
+  "history": [
+    {
+      "quarter": "2006Q1",
+      "subscriptions": 316000
+    },
+    {
+      "quarter": "2006Q2",
+      "subscriptions": 342000
+    },
+    {
+      "quarter": "2006Q3",
+      "subscriptions": 357000
+    },
+    {
+      "quarter": "2006Q4",
+      "subscriptions": 400000
+    },
+    {
+      "quarter": "2007Q1",
+      "subscriptions": 433000
+    },
+    {
+      "quarter": "2007Q2",
+      "subscriptions": 477000
+    },
+    {
+      "quarter": "2007Q3",
+      "subscriptions": 490000
+    },
+    {
+      "quarter": "2007Q4",
+      "subscriptions": 526000
+    },
+    {
+      "quarter": "2008Q1",
+      "subscriptions": 582000
+    },
+    {
+      "quarter": "2008Q2",
+      "subscriptions": 654000
+    },
+    {
+      "quarter": "2008Q3",
+      "subscriptions": 690000
+    },
+    {
+      "quarter": "2008Q4",
+      "subscriptions": 757000
+    },
+    {
+      "quarter": "2009Q1",
+      "subscriptions": 834000
+    },
+    {
+      "quarter": "2009Q2",
+      "subscriptions": 963000
+    },
+    {
+      "quarter": "2009Q3",
+      "subscriptions": 1048000
+    },
+    {
+      "quarter": "2009Q4",
+      "subscriptions": 1187000
+    },
+    {
+      "quarter": "2010Q1",
+      "subscriptions": 1362000
+    },
+    {
+      "quarter": "2010Q2",
+      "subscriptions": 1500000
+    },
+    {
+      "quarter": "2010Q3",
+      "subscriptions": 1647000
+    },
+    {
+      "quarter": "2010Q4",
+      "subscriptions": 1867000
+    },
+    {
+      "quarter": "2011Q1",
+      "subscriptions": 2173000
+    },
+    {
+      "quarter": "2011Q2",
+      "subscriptions": 2346000
+    },
+    {
+      "quarter": "2011Q3",
+      "subscriptions": 2882000
+    },
+    {
+      "quarter": "2011Q4",
+      "subscriptions": 3182000
+    },
+    {
+      "quarter": "2012Q1",
+      "subscriptions": 3445000
+    },
+    {
+      "quarter": "2012Q2",
+      "subscriptions": 3759000
+    },
+    {
+      "quarter": "2012Q3",
+      "subscriptions": 3877000
+    },
+    {
+      "quarter": "2012Q4",
+      "subscriptions": 3957000
+    },
+    {
+      "quarter": "2013Q1",
+      "subscriptions": 4061000
+    },
+    {
+      "quarter": "2013Q2",
+      "subscriptions": 4900000
+    },
+    {
+      "quarter": "2013Q3",
+      "subscriptions": 5220000
+    },
+    {
+      "quarter": "2013Q4",
+      "subscriptions": 5776000
+    },
+    {
+      "quarter": "2014Q1",
+      "subscriptions": 6390000
+    },
+    {
+      "quarter": "2014Q2",
+      "subscriptions": 7798000
+    },
+    {
+      "quarter": "2014Q3",
+      "subscriptions": 8498000
+    },
+    {
+      "quarter": "2014Q4",
+      "subscriptions": 9969000
+    },
+    {
+      "quarter": "2015Q1",
+      "subscriptions": 10318000
+    },
+    {
+      "quarter": "2015Q2",
+      "subscriptions": 11256000
+    },
+    {
+      "quarter": "2015Q3",
+      "subscriptions": 13898000
+    },
+    {
+      "quarter": "2015Q4",
+      "subscriptions": 14471000
+    },
+    {
+      "quarter": "2016Q1",
+      "subscriptions": 14480000
+    },
+    {
+      "quarter": "2016Q2",
+      "subscriptions": 14885000
+    },
+    {
+      "quarter": "2016Q3",
+      "subscriptions": 16923000
+    },
+    {
+      "quarter": "2016Q4",
+      "subscriptions": 17058000
+    },
+    {
+      "quarter": "2017Q1",
+      "subscriptions": 18256000
+    },
+    {
+      "quarter": "2017Q2",
+      "subscriptions": 19243000
+    },
+    {
+      "quarter": "2017Q3",
+      "subscriptions": 22564000
+    },
+    {
+      "quarter": "2017Q4",
+      "subscriptions": 22192000
+    },
+    {
+      "quarter": "2018Q1",
+      "subscriptions": 21126000
+    },
+    {
+      "quarter": "2018Q2",
+      "subscriptions": 21471000
+    },
+    {
+      "quarter": "2018Q3",
+      "subscriptions": 24021000
+    },
+    {
+      "quarter": "2018Q4",
+      "subscriptions": 22782000
+    },
+    {
+      "quarter": "2019Q1",
+      "subscriptions": 23095000
+    },
+    {
+      "quarter": "2019Q2",
+      "subscriptions": 23569000
+    },
+    {
+      "quarter": "2019Q3",
+      "subscriptions": 26365000
+    },
+    {
+      "quarter": "2019Q4",
+      "subscriptions": 25385000
+    },
+    {
+      "quarter": "2020Q1",
+      "subscriptions": 26371000
+    },
+    {
+      "quarter": "2020Q2",
+      "subscriptions": 27207000
+    },
+    {
+      "quarter": "2020Q3",
+      "subscriptions": 28748000
+    },
+    {
+      "quarter": "2020Q4",
+      "subscriptions": 29803000
+    },
+    {
+      "quarter": "2021Q1",
+      "subscriptions": 30599000
+    },
+    {
+      "quarter": "2021Q2",
+      "subscriptions": 31314000
+    },
+    {
+      "quarter": "2021Q3",
+      "subscriptions": 33860000
+    },
+    {
+      "quarter": "2021Q4",
+      "subscriptions": 32846000
+    },
+    {
+      "quarter": "2022Q1",
+      "subscriptions": 32551000
+    },
+    {
+      "quarter": "2022Q2",
+      "subscriptions": 33449000
+    },
+    {
+      "quarter": "2022Q3",
+      "subscriptions": 36581000
+    },
+    {
+      "quarter": "2022Q4",
+      "subscriptions": 35574000
+    },
+    {
+      "quarter": "2023Q1",
+      "subscriptions": 35640000
+    },
+    {
+      "quarter": "2023Q2",
+      "subscriptions": 36614000
+    },
+    {
+      "quarter": "2023Q3",
+      "subscriptions": 39539083
+    },
+    {
+      "quarter": "2023Q4",
+      "subscriptions": 38286815
+    },
+    {
+      "quarter": "2024Q1",
+      "subscriptions": 38296000
+    },
+    {
+      "quarter": "2024Q2",
+      "subscriptions": 39145000
+    },
+    {
+      "quarter": "2024Q3",
+      "subscriptions": 42127000
+    },
+    {
+      "quarter": "2024Q4",
+      "subscriptions": 40220000
+    },
+    {
+      "quarter": "2025Q1",
+      "subscriptions": 39864000
+    },
+    {
+      "quarter": "2025Q2",
+      "subscriptions": 41188000
+    },
+    {
+      "quarter": "2025Q3",
+      "subscriptions": 43408000
+    },
+    {
+      "quarter": "2025Q4",
+      "subscriptions": 41464000
+    },
+    {
+      "quarter": "2026Q1",
+      "subscriptions": 41113000
+    },
+    {
+      "quarter": "2026Q2",
+      "subscriptions": 42004000
+    },
+    {
+      "quarter": "2026Q3",
+      "subscriptions": 44306000
+    }
+  ],
+  "metrics": {
+    "mae": 351739.625,
+    "rmse": 442141.10813870834,
+    "mase": 0.452733782952176
+  }
+}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maroc-connect"
+version = "0.1.0"
+description = "Prévision trimestrielle du parc Internet marocain et chaîne MLOps reproductible"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3",
+  "pandas>=2.2,<3", "numpy>=2,<3", "scikit-learn>=1.6,<2",
+  "joblib>=1.4,<2", "pyyaml>=6,<7", "httpx>=0.28,<1",
+  "openpyxl>=3.1,<4", "prometheus-client>=0.21,<1", "redis>=5,<7",
+]
+
+[project.optional-dependencies]
+train = ["mlflow>=3.1,<4", "matplotlib>=3.9,<4", "shap>=0.46,<1", "numba>=0.61,<1", "llvmlite>=0.44,<1", "flaml[automl]>=2.3,<3", "lime>=0.2,<1"]
+ops = ["dvc[s3]>=3.60,<4", "prefect>=3.1,<4"]
+web = ["django>=5.2,<5.3", "flask>=3.1,<4", "psycopg[binary]>=3.2,<4", "gunicorn>=23,<24; sys_platform != 'win32'"]
+dev = ["pytest>=8.3,<10", "ruff>=0.11,<1"]
+h2o = ["h2o==3.46.0.12"]
+xai = ["interpret-core>=0.7,<1"]
+
+[project.scripts]
+maroc-connect = "maroc_connect.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maroc_connect"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]

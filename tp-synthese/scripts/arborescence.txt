@@ -1,0 +1,24 @@
+﻿projet-medicaments/
+    data/
+        brut/        ref-des-medicaments-cnops-2014.xlsx   (fichier telecharge, jamais modifie)
+        prepare/     train.csv, test.csv                    (produits par le pipeline)
+    src/
+        communs.py    lecture de params.yaml, chemins, journalisation
+        variables.py  FONCTION UNIQUE de construction des variables
+        modeles.py    fabrique des 7 algorithmes (6 familles)
+        explorer.py   Phase A - exploration du referentiel
+        comparer.py   Phase B - comparaison des algorithmes
+        preparer.py   Phase C - etape 1/3 : preparation
+        entrainer.py  Phase C - etape 2/3 : entrainement
+        evaluer.py    Phase C - etape 3/3 : evaluation
+        registre.py   Phase D - registre, alias, promotion, retour arriere
+        service.py    Phase D - requetes HTTP valide et invalide
+    models/         model.pkl
+    reports/        metrics.json, confusion.png, importances.png, comparaison_algorithmes.csv
+    captures/       sorties de terminal capturees pour le compte rendu
+    screenshots/    captures d'ecran de l'interface MLflow
+    scripts/        executer_tout.ps1, captures_mlflow.py, generer_rapport.py
+    params.yaml     TOUS les reglages du projet
+    pipeline.py     orchestration, runs imbriques, regle de validation
+    MLproject       point d'entree standard
+    requirements.txt dependances

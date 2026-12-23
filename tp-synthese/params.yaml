@@ -1,0 +1,96 @@
+﻿# ==========================================================================
+#  Projet "Medicaments" - tous les reglages du projet sont ici.
+#  Aucun reglage numerique n'est ecrit en dur dans le code Python.
+# ==========================================================================
+
+projet:
+  nom: projet-medicaments
+  auteur: Laribi Taha
+  binome: Laribi Taha
+  tracking_uri: http://127.0.0.1:5000     # serveur MLflow local (port 5000)
+
+donnees:
+  # fichier telecharge tel quel depuis https://data.gov.ma (jamais modifie)
+  fichier_brut: data/brut/ref-des-medicaments-cnops-2014.xlsx
+  md5_attendu: 68a57c72d5eeb4c5256fba3322393d32
+  taille_attendue: 530243
+  licence: Open Data Commons Open Database License (ODbL)
+  source: Portail Open Data du Maroc - data.gov.ma - producteur CNOPS
+
+preparation:
+  test_size: 0.25          # 25 % des lignes pour le test
+  random_state: 42         # graine aleatoire imposee par l'enonce
+  stratify: false          # faux : on garde le decoupage de reference (4437/1480)
+
+entrainement:
+  # Algorithme retenu par la Phase B (comparaison de 7 familles).
+  # Valeurs possibles : hgb, arbre, svc, knn, logistic, gnb, mlp
+  algorithme: hgb
+  # Reglage "volontairement plus simple" qui passe aussi le seuil de validation
+  algorithme_simple: arbre
+
+  hyperparametres:
+    hgb:
+      max_iter: 300
+      learning_rate: 0.08
+      max_depth: 6
+      min_samples_leaf: 20
+      l2_regularization: 0.0
+      random_state: 42
+    arbre:
+      max_depth: 12
+      min_samples_leaf: 2
+      min_samples_split: 2
+      ccp_alpha: 0.0005
+      random_state: 42
+    svc:
+      C: 10.0
+      kernel: rbf
+      gamma: scale
+      random_state: 42
+    knn:
+      n_neighbors: 15
+      weights: uniform
+    logistic:
+      C: 1.0
+      max_iter: 3000
+      solver: lbfgs
+    gnb: {}
+    mlp:
+      hidden_layer_sizes: [64, 32]
+      alpha: 0.0001
+      max_iter: 600
+      random_state: 42
+
+  # Algorithmes qui exigent une mise a l'echelle (Pipeline StandardScaler)
+  necessite_mise_a_echelle: [logistic, knn, svc, mlp]
+
+validation:
+  # Regle de validation : un modele n'entre au registre que si son F1 >= seuil.
+  # Ce seuil est lu ici, jamais ecrit en dur dans le code.
+  seuil_f1: 0.75
+
+registre:
+  nom_modele: medicament-generique
+  alias_production: production
+  alias_staging: staging
+
+mlflow:
+  experience_exploration: medicaments-exploration
+  experience_pipeline: medicaments-pipeline
+
+service:
+  port: 8000
+  hote: 127.0.0.1
+
+
+
+
+
+
+
+
+
+
+
+

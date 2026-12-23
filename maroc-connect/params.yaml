@@ -1,0 +1,14 @@
+data:
+  sheet: ""
+  series: "total"
+training:
+  min_train: 32
+  validation_quarters: 12
+  holdout_quarters: 8
+  seed: 42
+  candidates: ["naive", "drift", "seasonal", "ridge_1", "ridge_100", "ridge_10000", "forest", "boosting"]
+validation:
+  max_mase: 1.0
+  min_gain_vs_naive: 0.05
+  max_regression_vs_champion: 0.02
+  max_latency_ms: 100.0

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrôle de fraude | Flask</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fb;color:#22304f;font:16px Arial,sans-serif}header{background:#1b2a5b;color:white;padding:24px}header small{color:#7fe3cd;display:block;margin-top:6px}main{max-width:560px;margin:28px auto;padding:28px;background:white;border:1px solid #dce3ee;border-radius:12px}h1{font-size:24px;margin:0}label{display:block;margin:18px 0 5px;font-weight:bold}input,select{width:100%;padding:10px;font:inherit;border:1px solid #aebed5;border-radius:6px}button{background:#008873;color:white;border:0;border-radius:6px;padding:13px 25px;font:inherit;margin-top:24px;cursor:pointer}.alerte,.ok{padding:16px;margin-top:22px;border-radius:6px}.alerte{background:#fdf1f0;color:#9f302c}.ok{background:#d6f1ea;color:#0b4f47}.hint{color:#667085;font-size:14px}
+</style></head><body><header><h1>Contrôle de fraude</h1><small>Flask · {{ version }}</small></header><main>
+<p class="hint">Renseignez la transaction pour évaluer le risque de fraude.</p>
+<form method="post" novalidate>
+<label for="montant">Montant (MAD)</label><input id="montant" name="montant" value="{{ valeurs.get('montant', '') }}">
+<label for="anciennete">Ancienneté du compte (mois)</label><input id="anciennete" name="anciennete" value="{{ valeurs.get('anciennete', '') }}">
+<label for="freq_24h">Opérations sur 24 h</label><input id="freq_24h" name="freq_24h" value="{{ valeurs.get('freq_24h', '') }}">
+<label for="nuit">Opération de nuit</label><select id="nuit" name="nuit"><option value="1" {% if valeurs.get('nuit')|string == '1' %}selected{% endif %}>Oui</option><option value="0" {% if valeurs.get('nuit')|string == '0' %}selected{% endif %}>Non</option></select>
+<button type="submit">Vérifier</button></form>
+{% if erreur %}<div class="alerte" role="alert">{{ erreur }}</div>{% endif %}
+{% if resultat %}<div class="{{ 'alerte' if resultat.fraude else 'ok' }}" role="status"><strong>{{ 'Fraude probable' if resultat.fraude else 'Transaction normale' }}</strong><p>Probabilité : {{ resultat.probabilite }}</p></div>{% endif %}
+</main></body></html>
+

@@ -1,0 +1,39 @@
+# Environnements et caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.dart_tool/
+.gradle/
+.expo/
+# Données et artefacts locaux
+mlartifacts/
+mlruns/
+.storage/
+.dvc/cache/
+.dvc/tmp/
+*.db
+*.sqlite3
+*.pkl
+*.joblib
+*.skops
+*.apk
+*.zip
+*.log
+*.err
+build/
+dist/
+logs/
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.keystore
+kubeconfig*
+admin-local.txt
+local.properties

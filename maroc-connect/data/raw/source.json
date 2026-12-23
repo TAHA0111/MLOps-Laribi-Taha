@@ -1,0 +1,12 @@
+{
+  "dataset_id": "5ac8822c-6f27-4d1d-a34d-a6e05d6dec98",
+  "title": "Parc de l'Internet",
+  "license": "odc-odbl",
+  "source_page": "https://www.data.gov.ma/data/fr/dataset/parc-de-l-internet-2006-2022",
+  "resource_url": "https://data.gov.ma/data/fr/dataset/5ac8822c-6f27-4d1d-a34d-a6e05d6dec98/resource/cd2b6d02-2696-44a5-bf19-e3425623c989/download/parc_internet.xlsx",
+  "resource_id": "cd2b6d02-2696-44a5-bf19-e3425623c989",
+  "resource_modified": "2026-11-13T15:34:29.621924",
+  "retrieved_at": "2026-12-07T15:43:06.737924+00:00",
+  "sha256": "196113aa5ef3add6bb428923630d2ad44b3fac21cfc300315e1c2628d9f0c8ad",
+  "bytes": 21949
+}

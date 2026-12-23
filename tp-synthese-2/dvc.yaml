@@ -1,0 +1,41 @@
+stages:
+  preparer:
+    cmd: python -m src.prepare
+    deps:
+      - src/prepare.py
+      - src/common.py
+      - data/brut/ref-des-medicaments-cnops-2014.xlsx
+    params:
+      - identite
+      - preparation
+      - donnees
+    outs:
+      - data/prepare
+      - reports/pipeline/preparation.json
+  entrainer:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - src/common.py
+      - data/prepare/train.csv
+    params:
+      - modele
+      - identite
+      - mlflow
+      - qualite.seuil_f1
+    outs:
+      - models/candidat.joblib
+      - reports/pipeline/entrainement.json
+  evaluer:
+    cmd: python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - src/common.py
+      - models/candidat.joblib
+      - reports/pipeline/entrainement.json
+      - data/prepare/test.csv
+    params:
+      - qualite.seuil_f1
+    metrics:
+      - reports/pipeline/metriques.json:
+          cache: false

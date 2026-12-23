@@ -1,0 +1,78 @@
+identite:
+  nom: Laribi Taha
+  matricule: R-2023-000048
+  graine: 48
+donnees:
+  fichier: data/brut/ref-des-medicaments-cnops-2014.xlsx
+  md5_v1: 68a57c72d5eeb4c5256fba3322393d32
+  taille_v1: 530243
+  source: https://data.gov.ma/data/fr/dataset/referentiel-des-medicaments
+  cible: non_rembourse
+  effectif_personnel: 1977
+preparation:
+  test_size: 0.25
+  stratify: true
+modele:
+  algorithme: rf
+  n_estimators: 200
+  max_depth: 12
+  n_jobs: 2
+  logistic_max_iter: 3000
+  logistic_C: 1.0
+qualite:
+  seuil_f1: 0.65
+  seuil_prediction: 0.5
+  seuil_importance_suspecte: 0.5
+  bruit_cible: 0.03
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  experience_prefixe: medicaments
+  modele_rf: remboursement-rf
+  modele_automl: remboursement-automl
+  production: production
+  staging: staging
+services:
+  host: 127.0.0.1
+  mlflow: 5000
+  rf: 8000
+  automl: 8100
+  prefect: 4200
+  nodered: 1880
+  h2o: 54321
+  requetes_latence: 50
+  chauffe_latence: 5
+automl:
+  budgets_flaml:
+  - 60
+  - 120
+  estimateurs:
+  - lgbm
+  - rf
+  - extra_tree
+  - lrl1
+  h2o_max_models: 10
+  h2o_exclude_algos:
+  - DeepLearning
+  h2o_sort_metric: AUC
+  h2o_nfolds: 3
+  h2o_max_mem: 2G
+explications:
+  repetitions_permutation: 10
+  echantillon_ice: 50
+  grille_pdp: 30
+  fond_shap: 100
+  graines_lime:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  echantillons_lime: 5000
+  tolerance_additivite: 1.0e-05
+orchestration:
+  nom_flux: reentrainement-medicaments
+  cron: 15 3 1 * *
+  timezone: Africa/Casablanca
+  retries_lecture: 2
+  delai_reessai: 2
+  periode_nodered: 60

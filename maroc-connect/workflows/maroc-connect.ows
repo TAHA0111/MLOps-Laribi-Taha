@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Maroc Connect · Validation chronologique" description="Données train et validation séparées. Aucune partition aléatoire. Cible : croissance en abonnements.">
+	<nodes>
+		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="Passé · entraînement" position="(0, 0)" />
+		<node id="1" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="Futur · validation" position="(0, 180)" />
+		<node id="2" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="Forêt · régression" position="(220, 0)" />
+		<node id="3" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="Test sur données séparées" position="(450, 100)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="train_data" />
+		<link id="2" source_node_id="1" sink_node_id="3" source_channel="Data" sink_channel="Test Data" enabled="true" source_channel_id="data" sink_channel_id="test_data" />
+		<link id="3" source_node_id="2" sink_node_id="3" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+	</links>
+	<annotations />
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASVXQMAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjAxyZWNlbnRfcGF0aHOUXZSMHm9y
+YW5nZXdpZGdldC51dGlscy5maWxlZGlhbG9nc5SMClJlY2VudFBhdGiUk5QpgZR9lCiMB2Fic3Bh
+dGiUjFZDOi9Vc2Vycy9OaXRybyBWIDE1L0RvY3VtZW50cy85cmF5YS9zOS9NTG9wcy9tYXJvYy1j
+b25uZWN0L3dvcmtmbG93cy9sb3djb2RlL3RyYWluLnRhYpSMBnByZWZpeJSMB2Jhc2VkaXKUjAdy
+ZWxwYXRolIwRbG93Y29kZS90cmFpbi50YWKUjAV0aXRsZZSMAJSMBXNoZWV0lGgQjAtmaWxlX2Zv
+cm1hdJROdWJhjAtyZWNlbnRfdXJsc5RdlIwTc2F2ZWRXaWRnZXRHZW9tZXRyeZROjAtzaGVldF9u
+YW1lc5R9lIwGc291cmNllEsAjAN1cmyUaBCMDWRvbWFpbl9lZGl0b3KUfZSMC19fdmVyc2lvbl9f
+lEsBjBBjb250ZXh0X3NldHRpbmdzlF2UjBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0
+lJOUKYGUfZQojAZ2YWx1ZXOUfZQojAl2YXJpYWJsZXOUXZRoGn2UaCZdlChdlCiMBWxldmVslIwU
+T3JhbmdlLmRhdGEudmFyaWFibGWUjBJDb250aW51b3VzVmFyaWFibGWUk5RLAGgQiGVdlCiMB2Rl
+bHRhXzGUaC5LAGgQiGVdlCiMB2RlbHRhXzKUaC5LAGgQiGVdlCiMB2RlbHRhXzOUaC5LAGgQiGVd
+lCiMB2RlbHRhXzSUaC5LAGgQiGVdlCiMDG1lYW5fZGVsdGFfNJRoLksAaBCIZV2UKIwLcXVhcnRl
+cl9zaW6UaC5LAGgQiGVdlCiMC3F1YXJ0ZXJfY29zlGguSwBoEIhlXZQojAZncm93dGiUaC5LAWgQ
+iGVlc2gcSwF1jAphdHRyaWJ1dGVzlChoK0sChpRoMEsChpRoMksChpRoNEsChpRoNksChpRoOEsC
+hpRoOksChpRoPEsChpR0lIwFbWV0YXOUKYwKY2xhc3NfdmFyc5RoPksChpSFlIwSbW9kaWZpZWRf
+dmFyaWFibGVzlF2UdWJhdS4=
+</properties>
+		<properties node_id="1" format="pickle">gASVZwMAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjAxyZWNlbnRfcGF0aHOUXZSMHm9y
+YW5nZXdpZGdldC51dGlscy5maWxlZGlhbG9nc5SMClJlY2VudFBhdGiUk5QpgZR9lCiMB2Fic3Bh
+dGiUjFtDOi9Vc2Vycy9OaXRybyBWIDE1L0RvY3VtZW50cy85cmF5YS9zOS9NTG9wcy9tYXJvYy1j
+b25uZWN0L3dvcmtmbG93cy9sb3djb2RlL3ZhbGlkYXRpb24udGFilIwGcHJlZml4lIwHYmFzZWRp
+cpSMB3JlbHBhdGiUjBZsb3djb2RlL3ZhbGlkYXRpb24udGFilIwFdGl0bGWUjACUjAVzaGVldJRo
+EIwLZmlsZV9mb3JtYXSUTnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmU
+TowLc2hlZXRfbmFtZXOUfZSMBnNvdXJjZZRLAIwDdXJslGgQjA1kb21haW5fZWRpdG9ylH2UjAtf
+X3ZlcnNpb25fX5RLAYwQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdld2lkZ2V0LnNldHRpbmdz
+lIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwJdmFyaWFibGVzlF2UaBp9lGgmXZQoXZQo
+jAVsZXZlbJSMFE9yYW5nZS5kYXRhLnZhcmlhYmxllIwSQ29udGludW91c1ZhcmlhYmxllJOUSwBo
+EIhlXZQojAdkZWx0YV8xlGguSwBoEIhlXZQojAdkZWx0YV8ylGguSwBoEIhlXZQojAdkZWx0YV8z
+lGguSwBoEIhlXZQojAdkZWx0YV80lGguSwBoEIhlXZQojAxtZWFuX2RlbHRhXzSUaC5LAGgQiGVd
+lCiMC3F1YXJ0ZXJfc2lulGguSwBoEIhlXZQojAtxdWFydGVyX2Nvc5RoLksAaBCIZV2UKIwGZ3Jv
+d3RolGguSwFoEIhlZXNoHEsBdYwKYXR0cmlidXRlc5QoaCtLAoaUaDBLAoaUaDJLAoaUaDRLAoaU
+aDZLAoaUaDhLAoaUaDpLAoaUaDxLAoaUdJSMBW1ldGFzlCmMCmNsYXNzX3ZhcnOUaD5LAoaUhZSM
+Em1vZGlmaWVkX3ZhcmlhYmxlc5RdlHViYXUu
+</properties>
+		<properties node_id="2" format="literal">{'auto_apply': True, 'class_weight': False, 'controlAreaVisible': True, 'index_output': 0, 'learner_name': '', 'max_depth': 3, 'max_features': 5, 'min_samples_split': 5, 'n_estimators': 120, 'savedWidgetGeometry': None, 'use_max_depth': True, 'use_max_features': False, 'use_min_samples_split': True, 'use_random_state': True, '__version__': 1}</properties>
+		<properties node_id="3" format="pickle">gASV1wMAAAAAAAB9lCiMFGNvbXBhcmlzb25fY3JpdGVyaW9ulEsAjBJjb250cm9sQXJlYVZpc2li
+bGWUiIwNY3Zfc3RyYXRpZmllZJSIjAduX2ZvbGRzlEsCjAluX3JlcGVhdHOUSwOMCnJlc2FtcGxp
+bmeUSwWMBHJvcGWURz+5mZmZmZmajAtzYW1wbGVfc2l6ZZRLCYwTc2F2ZWRXaWRnZXRHZW9tZXRy
+eZRDQgHZ0MsAAwAAAAACOQAAAOsAAAVGAAAC/gAAAjoAAAEKAAAFRQAAAv0AAAAAAAAAAAeAAAAC
+OgAAAQoAAAVFAAAC/ZSMEnNodWZmbGVfc3RyYXRpZmllZJSIjAh1c2Vfcm9wZZSJjAtzY29yZV90
+YWJsZZR9lIwQc2hvd19zY29yZV9oaW50c5R9lCiMBk1vZGVsX5SIjAZUcmFpbl+UiYwFVGVzdF+U
+iYwCQ0GUiIwXUHJlY2lzaW9uUmVjYWxsRlN1cHBvcnSUiIwLVGFyZ2V0U2NvcmWUiIwJUHJlY2lz
+aW9ulIiMBlJlY2FsbJSIjAJGMZSIjANBVUOUiIwHTG9nTG9zc5SJjAtTcGVjaWZpY2l0eZSJjBdN
+YXR0aGV3c0NvcnJDb2VmZmljaWVudJSIjANNU0WUiIwEUk1TRZSIjANNQUWUiIwETUFQRZSIjAVT
+TUFQRZSIjAJSMpSIjAZDVlJNU0WUiYwPQ2x1c3RlcmluZ1Njb3JllIiMClNpbGhvdWV0dGWUiIwX
+QWRqdXN0ZWRNdXR1YWxJbmZvU2NvcmWUiHVzjAtfX3ZlcnNpb25fX5RLBIwQY29udGV4dF9zZXR0
+aW5nc5RdlIwVb3Jhbmdld2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVz
+lH2UKIwPY2xhc3Nfc2VsZWN0aW9ulIwhKE5vbmUsIHNob3cgYXZlcmFnZSBvdmVyIGNsYXNzZXMp
+lEr/////hpSMDGZvbGRfZmVhdHVyZZROSv7///+GlIwVZm9sZF9mZWF0dXJlX3NlbGVjdGVklIlK
+/v///4aUaA19lGgoSwR1jAphdHRyaWJ1dGVzlCiMBWxldmVslEsChpSMB2RlbHRhXzGUSwKGlIwH
+ZGVsdGFfMpRLAoaUjAdkZWx0YV8zlEsChpSMB2RlbHRhXzSUSwKGlIwMbWVhbl9kZWx0YV80lEsC
+hpSMC3F1YXJ0ZXJfc2lulEsChpSMC3F1YXJ0ZXJfY29zlEsChpR0lIwFbWV0YXOUKYwKY2xhc3Nf
+dmFyc5SMBmdyb3d0aJRLAoaUhZR1YmF1Lg==
+</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

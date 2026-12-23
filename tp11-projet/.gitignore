@@ -1,0 +1,17 @@
+.venv/
+**/.env
+**/.env.local
+**/db.sqlite3
+**/db.sqlite3-*
+**/__pycache__/
+.pytest_cache/
+**/node_modules/
+**/.expo/
+**/dist/
+**/.dart_tool/
+**/build/
+**/.claude/
+tmp/
+logs/*.log
+admin-local.txt
+app_fraude/

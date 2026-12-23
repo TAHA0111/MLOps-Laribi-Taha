@@ -1,0 +1,120 @@
+schema: '2.0'
+stages:
+  preparer:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/brut/ref-des-medicaments-cnops-2014.xlsx
+      hash: md5
+      md5: d8469634b8c22268f114d99f7905b4c0
+      size: 440351
+    - path: src/common.py
+      hash: md5
+      md5: 5931ac832149a509ea6e4af75cf4f6ba
+      size: 1923
+    - path: src/prepare.py
+      hash: md5
+      md5: dbcc9aaaf65574274b6be0903d13fa76
+      size: 3621
+    params:
+      params.yaml:
+        donnees:
+          fichier: data/brut/ref-des-medicaments-cnops-2014.xlsx
+          md5_v1: 68a57c72d5eeb4c5256fba3322393d32
+          taille_v1: 530243
+          source: 
+            https://data.gov.ma/data/fr/dataset/referentiel-des-medicaments
+          cible: non_rembourse
+          effectif_personnel: 1977
+        identite:
+          nom: Laribi Taha
+          matricule: R-2023-000048
+          graine: 48
+        preparation:
+          test_size: 0.25
+          stratify: true
+    outs:
+    - path: data/prepare
+      hash: md5
+      md5: 7c26ccb5757f29c4a474dabec85bdbba.dir
+      size: 272903
+      nfiles: 3
+    - path: reports/pipeline/preparation.json
+      hash: md5
+      md5: f19dc83009f9d556a0b97d38588ed3fc
+      size: 316
+  entrainer:
+    cmd: python -m src.train
+    deps:
+    - path: data/prepare/train.csv
+      hash: md5
+      md5: 1e2dc2149a04f99fe9ccd33602699656
+      size: 180874
+    - path: src/common.py
+      hash: md5
+      md5: 5931ac832149a509ea6e4af75cf4f6ba
+      size: 1923
+    - path: src/train.py
+      hash: md5
+      md5: a2b995cb06159772a62e680cace4bca0
+      size: 2683
+    params:
+      params.yaml:
+        identite:
+          nom: Laribi Taha
+          matricule: R-2023-000048
+          graine: 48
+        mlflow:
+          tracking_uri: http://127.0.0.1:5000
+          experience_prefixe: medicaments
+          modele_rf: remboursement-rf
+          modele_automl: remboursement-automl
+          production: production
+          staging: staging
+        modele:
+          algorithme: rf
+          n_estimators: 200
+          max_depth: 12
+          n_jobs: 2
+          logistic_max_iter: 3000
+          logistic_C: 1.0
+        qualite.seuil_f1: 0.65
+    outs:
+    - path: models/candidat.joblib
+      hash: md5
+      md5: 7bfd6a8c603dbd7fffd5263a8df20e4f
+      size: 10472489
+    - path: reports/pipeline/entrainement.json
+      hash: md5
+      md5: 18e009e2763859be206003a867080ae7
+      size: 114
+  evaluer:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/prepare/test.csv
+      hash: md5
+      md5: 3238622eb8c372a9f2810acd826cfcef
+      size: 60378
+    - path: models/candidat.joblib
+      hash: md5
+      md5: 7bfd6a8c603dbd7fffd5263a8df20e4f
+      size: 10472489
+    - path: reports/pipeline/entrainement.json
+      hash: md5
+      md5: 18e009e2763859be206003a867080ae7
+      size: 114
+    - path: src/common.py
+      hash: md5
+      md5: 5931ac832149a509ea6e4af75cf4f6ba
+      size: 1923
+    - path: src/evaluate.py
+      hash: md5
+      md5: ceeb91f7e286ffe11092befb4b1f0b8b
+      size: 1664
+    params:
+      params.yaml:
+        qualite.seuil_f1: 0.65
+    outs:
+    - path: reports/pipeline/metriques.json
+      hash: md5
+      md5: 50cca600376e6ed2111cdaf232732554
+      size: 236

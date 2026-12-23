@@ -1,0 +1,2 @@
+﻿PS C:\...\projet-medicaments>  = "http://127.0.0.1:5000"
+PS C:\...\projet-medicaments> mlflow run . --env-manager local --experiment-name medicaments-pipeline -P algorithme=hgb -P seuil=0.75

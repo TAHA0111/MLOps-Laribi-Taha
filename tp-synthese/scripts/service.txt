@@ -1,0 +1,8 @@
+﻿# terminal 3 (le serveur MLflow reste ouvert dans le terminal 1)
+PS C:\...\projet-medicaments> .venv\Scripts\Activate.ps1
+PS C:\...\projet-medicaments>  = "http://127.0.0.1:5000"
+PS C:\...\projet-medicaments> mlflow models serve -m 'models:/medicament-generique@production' -p 8000 --env-manager local
+2026-10-20 19:05:11 INFO:     Started server process [18442]
+2026-10-20 19:05:14 INFO:     Waiting for application startup.
+2026-10-20 19:05:14 INFO:     Application startup complete.
+2026-10-20 19:05:14 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)

@@ -1,0 +1,24 @@
+# À adapter au domaine, au contrôleur Ingress et au certificat réellement provisionnés.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api
+  namespace: maroc-connect
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 4k
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [api.example.com]
+      secretName: maroc-connect-tls
+  rules:
+    - host: api.example.com
+      http:
+        paths:
+          - path: /v1
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port: {number: 8000}

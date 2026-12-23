@@ -1,0 +1,9 @@
+{
+  "train_end": "2021Q3",
+  "validation_start": "2021Q4",
+  "validation_end": "2024Q3",
+  "train_rows": 58,
+  "validation_rows": 12,
+  "target": "growth",
+  "holdout_exported": false
+}

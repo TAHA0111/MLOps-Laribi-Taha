@@ -1,0 +1,29 @@
+{
+  "title": "Réferentiel des médicaments",
+  "license_title": "Open Data Commons Open Database License (ODbL)",
+  "metadata_modified": "2021-12-13T16:26:23.570455",
+  "resources": [
+    {
+      "cache_last_updated": null,
+      "cache_url": null,
+      "created": "2017-12-18T20:26:49.003242",
+      "datastore_active": false,
+      "description": "Les médicaments listés avec leur type princeps ou généric, leurs prix publics de vente ainsi que leur prix hopital et leur base de remboursement",
+      "format": "XLSX",
+      "hash": "",
+      "id": "094733f5-5434-4163-b837-df0e7b665127",
+      "last_modified": "2017-12-18T20:26:48.974232",
+      "metadata_modified": "2017-12-18T20:26:48.984587",
+      "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "mimetype_inner": null,
+      "name": "Réf des médicaments",
+      "package_id": "2cdfd9f4-289d-4e9a-8998-50bd03f8e874",
+      "position": 0,
+      "resource_type": null,
+      "size": 530243,
+      "state": "active",
+      "url": "https://data.gov.ma/data/dataset/2cdfd9f4-289d-4e9a-8998-50bd03f8e874/resource/094733f5-5434-4163-b837-df0e7b665127/download/ref-des-medicaments-cnops-2014.xlsx",
+      "url_type": "upload"
+    }
+  ]
+}
